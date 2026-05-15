@@ -20,4 +20,7 @@ jobs:
           test -f validation/VALIDATION_REPORT.md
       - name: Search for risky wording
         run: |
-          ! grep -RInE '雏形|半成品|prototype|partial product|TODO|TBD|FIXME' .
+          if find . -path './.git' -prune -o -name '*.md' -type f -print0 | xargs -0 grep -InE '雏形|半成品|prototype|partial product|TODO|TBD|FIXME'; then
+            echo "Risky wording found in Markdown files."
+            exit 1
+          fi
